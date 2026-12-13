@@ -24,11 +24,11 @@ const MAX_INLINE_IMAGES = 24
 // variables only: every color follows the active Hermes theme.
 const CSS = `
 .hp-root{display:flex;flex-direction:column;height:100%;min-height:0;color:var(--ui-text-primary)}
-.hp-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:18px 24px 10px}
+.hp-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:0 24px 10px}
 .hp-title{display:flex;align-items:baseline;gap:8px;min-width:0;flex:1 1 auto}
 .hp-title h1{margin:0;font-size:1.25rem;font-weight:600;letter-spacing:-.01em}
 .hp-count{font-size:.75rem;color:var(--ui-text-tertiary);font-variant-numeric:tabular-nums}
-.hp-actions{display:flex;align-items:center;gap:4px;flex:none}
+.hp-actions{display:flex;flex-wrap:wrap;align-items:center;gap:4px;max-width:100%}
 .hp-search{padding:0 24px 8px;max-width:44rem}
 .hp-settings{margin:0 24px 12px;padding:12px;border:1px solid var(--ui-stroke-secondary);border-radius:10px;display:grid;gap:10px;max-width:44rem}
 .hp-settings-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
@@ -53,7 +53,9 @@ const CSS = `
 .hp-note{font-size:.75rem;color:var(--ui-text-tertiary);text-align:center;max-width:30rem;line-height:1.5}
 .hp-error{font-size:.75rem;color:var(--ui-text-secondary);text-align:center;max-width:32rem;overflow-wrap:anywhere}
 .hp-viewer{display:flex;flex-direction:column;height:100%;min-height:0}
-.hp-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:8px 12px;border-bottom:1px solid var(--ui-stroke-secondary)}
+.hp-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:0 12px 8px;border-bottom:1px solid var(--ui-stroke-secondary)}
+/* Desktop overlays the caption controls on the route. Keep both toolbars below them. */
+.hp-head,.hp-bar{padding-top:max(48px,calc(env(titlebar-area-height, 0px) + 8px));flex-shrink:0}
 .hp-bar-title{flex:1 1 10rem;min-width:0;font-size:.8125rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hp-bar-actions{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
 .hp-seg{display:inline-flex;gap:2px;padding:2px;border-radius:6px;background:var(--ui-bg-quaternary)}
