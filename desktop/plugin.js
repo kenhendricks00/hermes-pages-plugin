@@ -24,30 +24,40 @@ const MAX_INLINE_IMAGES = 24
 // variables only: every color follows the active Hermes theme.
 const CSS = `
 .hp-root{display:flex;flex-direction:column;height:100%;min-height:0;color:var(--ui-text-primary)}
-.hp-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:0 24px 10px}
-.hp-title{display:flex;align-items:baseline;gap:8px;min-width:0;flex:1 1 auto}
-.hp-title h1{margin:0;font-size:1.25rem;font-weight:600;letter-spacing:-.01em}
-.hp-count{font-size:.75rem;color:var(--ui-text-tertiary);font-variant-numeric:tabular-nums}
-.hp-actions{display:flex;flex-wrap:wrap;align-items:center;gap:4px;max-width:100%}
-.hp-search{padding:0 24px 8px;max-width:44rem}
+.hp-library{overflow:auto;box-sizing:border-box;width:100%;max-width:83.333rem;margin-inline:auto;padding-inline:clamp(12px,3%,24px);font-family:var(--portal-font-body,inherit)}
+.hp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hp-head h1{margin:0;font:400 var(--portal-type-display-xl-size,2.5rem)/1.1 var(--portal-font-display,'Oswald',sans-serif);letter-spacing:-.055em;padding-inline-end:.12em}
+.hp-subtitle{margin:6px 0 24px;font-size:var(--portal-type-ui-size,.875rem);line-height:1.45;color:var(--portal-page-description-ink,var(--ui-text-secondary))}
+.hp-count{font-weight:400;color:var(--ui-text-tertiary);font-variant-numeric:tabular-nums}
+.hp-actions{display:flex;align-items:center;gap:4px;flex-wrap:wrap;max-width:100%}
+.hp-search{display:grid;grid-template-columns:minmax(0,1fr);margin-bottom:16px}
+.hp-library .hp-settings{margin-inline:0;max-width:none}
 .hp-settings{margin:0 24px 12px;padding:12px;border:1px solid var(--ui-stroke-secondary);border-radius:10px;display:grid;gap:10px;max-width:44rem}
 .hp-settings-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .hp-settings-label{font-size:.75rem;color:var(--ui-text-secondary);min-width:7rem}
 .hp-settings-value{font-size:.75rem;color:var(--ui-text-tertiary);overflow-wrap:anywhere;flex:1 1 12rem}
 .hp-settings-input{flex:1 1 14rem;min-width:0}
-.hp-body{flex:1 1 auto;min-height:0;overflow:auto;padding:4px 24px 32px}
-.hp-group{margin:14px 0 8px;font-size:.75rem;font-weight:500;color:var(--ui-text-tertiary)}
-.hp-group:first-child{margin-top:4px}
-.hp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15.5rem),1fr));gap:10px}
-.hp-card{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;min-width:0;min-height:7.5rem;padding:14px;border-radius:12px;cursor:pointer;
-  border:1px solid color-mix(in srgb,var(--ui-stroke-secondary) 70%,transparent);background:var(--ui-bg-quaternary);
-  transition:background-color .12s ease,border-color .12s ease,transform .12s ease}
-.hp-card:hover{background:var(--chrome-action-hover);border-color:var(--ui-stroke-secondary)}
-.hp-card:active{transform:scale(.99)}
+.hp-body{flex:1 1 auto;min-height:8rem;overflow:auto;padding:16px 4px 40px;margin-inline:-4px;scrollbar-width:thin}
+.hp-body section+section{margin-top:32px}
+.hp-group{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px;font-size:var(--portal-type-section-size,.875rem);font-weight:600}
+.hp-grid,.hp-list{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+.hp-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:12px}
+.hp-card,.hp-welcome{background:var(--ui-bg-card,var(--ui-bg-quaternary));border-radius:var(--portal-radius-settings-card,14px)}
+.hp-card{appearance:none;border:0;text-align:start;color:inherit;font:inherit;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;min-width:0;padding:12px 16px;cursor:pointer;transition:background-color .12s ease}
+.hp-grid .hp-card{min-height:8rem;padding:16px}
+.hp-card:hover{background:var(--chrome-action-hover)}
 .hp-card:focus-visible{outline:2px solid var(--ui-accent);outline-offset:2px}
+.hp-card-heading{display:flex;align-items:baseline;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;width:100%}
+.hp-card-heading .hp-card-title{flex:1 1 9rem;min-width:0}
+.hp-welcome{display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:24px}
+.hp-welcome>div{flex:1 1 20rem;min-width:0}
+.hp-welcome h2{margin:0;font-size:1rem;font-weight:600}
+.hp-welcome p{margin:6px 0 0;color:var(--ui-text-secondary);font-size:.875rem;line-height:1.5;overflow-wrap:anywhere}
+.hp-welcome .hp-choose{max-width:100%;white-space:normal}
 .hp-card-title{font-size:.875rem;font-weight:600;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
 .hp-card-summary{font-size:.75rem;line-height:1.45;color:var(--ui-text-tertiary);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
-.hp-card-meta{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;padding-top:4px}
+.hp-card-meta{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;padding-top:4px;min-width:0;max-width:100%}
+.hp-card-meta>*{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .hp-date{font-size:.6875rem;color:var(--ui-text-tertiary);font-variant-numeric:tabular-nums;margin-right:2px}
 .hp-empty{display:grid;justify-items:center;gap:12px;padding:48px 24px}
 .hp-note{font-size:.75rem;color:var(--ui-text-tertiary);text-align:center;max-width:30rem;line-height:1.5}
@@ -289,10 +299,10 @@ function useLibrary() {
   })
 }
 
-function IconButton({ icon, label, onClick, disabled }) {
+function IconButton({ icon, label, onClick, disabled, compact }) {
   return jsxs(Button, {
-    variant: 'ghost', size: 'sm', onClick, disabled, title: label, 'aria-label': label,
-    children: [jsx(Codicon, { name: icon, size: '0.875rem' }), jsx('span', { children: label })]
+    variant: 'ghost', size: compact ? 'icon-sm' : 'sm', onClick, disabled, title: label, 'aria-label': label,
+    children: [jsx(Codicon, { name: icon, size: '0.875rem' }), compact ? null : jsx('span', { children: label })]
   })
 }
 
@@ -303,12 +313,14 @@ function PageCard({ page, onOpen }) {
     type: 'button', className: 'hp-card', onClick: () => onOpen(page.slug),
     title: page.title,
     children: [
-      jsx('div', { className: 'hp-card-title', children: page.title }),
+      jsxs('div', { className: 'hp-card-heading', children: [
+        jsx('div', { className: 'hp-card-title', children: page.title }),
+        page.date ? jsx('time', { className: 'hp-date', dateTime: page.date, children: fmtDate(page) }) : null
+      ] }),
       page.summary ? jsx('div', { className: 'hp-card-summary', children: page.summary }) : null,
-      jsxs('div', {
+      tags.length > 0 && jsxs('div', {
         className: 'hp-card-meta',
         children: [
-          page.date ? jsx('time', { className: 'hp-date', dateTime: page.date, children: fmtDate(page) }) : null,
           ...tags.map(t => jsx(Badge, { variant: 'muted', children: t }, t)),
           extra > 0 ? jsx(Badge, { variant: 'outline', children: `+${extra}` }, '+more') : null
         ]
@@ -357,14 +369,14 @@ function SettingsPanel({ lib }) {
 
 function FirstRun() {
   const queryClient = useQueryClient()
-  return jsxs('div', {
-    className: 'hp-empty',
+  return jsxs('section', {
+    className: 'hp-welcome',
     children: [
-      jsx(EmptyState, {
-        title: 'Choose your Hermes Pages workspace',
-        description: 'Pick the folder that holds pages.json (or public/pages.json). Hermes only reads it.'
-      }),
-      jsx(Button, { onClick: () => chooseFolder(queryClient), children: 'Choose folder' })
+      jsxs('div', { children: [
+        jsx('h2', { children: 'Connect a workspace' }),
+        jsx('p', { children: 'Choose the folder containing pages.json or public/pages.json. Hermes only reads this folder.' })
+      ] }),
+      jsx(Button, { className: 'hp-choose', onClick: () => chooseFolder(queryClient), children: 'Choose workspace' })
     ]
   })
 }
@@ -414,40 +426,35 @@ function Library() {
   } else if (!filtered.length) {
     body = jsx(EmptyState, { title: 'No matches', description: `Nothing matches "${query.trim()}".` })
   } else {
-    const groups = query.trim() ? [{ label: `${filtered.length} result${filtered.length === 1 ? '' : 's'}`, pages: filtered }] : groupPages(filtered)
+    const groups = query.trim() ? [{ label: 'Search results', pages: filtered }] : groupPages(filtered)
     body = groups.map(g => jsxs('section', {
       children: [
-        jsx('h2', { className: 'hp-group', children: g.label }),
-        jsx('div', { className: 'hp-grid', children: g.pages.map(p => jsx(PageCard, { page: p, onOpen: open }, p.slug)) })
+        jsxs('h2', { className: 'hp-group', children: [g.label, jsx('span', { className: 'hp-count', children: g.pages.length })] }),
+        jsx('div', { className: g.label === 'Recent' ? 'hp-grid' : 'hp-list', children: g.pages.map(p => jsx(PageCard, { page: p, onOpen: open }, p.slug)) })
       ]
     }, g.label))
   }
 
   return jsxs('div', {
-    className: 'hp-root',
+    className: 'hp-root hp-library',
     children: [
       jsxs('header', {
         className: 'hp-head',
         children: [
-          jsxs('div', {
-            className: 'hp-title',
-            children: [
-              jsx('h1', { children: 'Pages' }),
-              lib?.state === 'ok' ? jsx('span', { className: 'hp-count', children: `${pages.length} page${pages.length === 1 ? '' : 's'}` }) : null
-            ]
-          }),
+          jsx('h1', { children: 'Pages' }),
           jsxs('div', {
             className: 'hp-actions',
             children: [
-              jsx(IconButton, { icon: 'refresh', label: 'Refresh', onClick: () => refetch(), disabled: isFetching }),
-              jsx(IconButton, { icon: 'settings-gear', label: 'Settings', onClick: () => $settingsOpen.set(!$settingsOpen.get()) })
+              jsx(IconButton, { icon: 'refresh', compact: true, label: 'Refresh', onClick: () => refetch(), disabled: isFetching }),
+              jsx(IconButton, { icon: 'settings-gear', compact: true, label: 'Settings', onClick: () => $settingsOpen.set(!$settingsOpen.get()) })
             ]
           })
         ]
       }),
+      jsx('p', { className: 'hp-subtitle', children: 'Browse and revisit pages you’ve created with Hermes.' }),
       settingsOpen ? jsx(SettingsPanel, { lib }) : null,
       lib?.state === 'ok' && pages.length
-        ? jsx('div', { className: 'hp-search', children: jsx(SearchField, { value: query, onChange: setQuery, placeholder: 'Search titles, summaries and tags', 'aria-label': 'Search pages', variant: 'box' }) })
+        ? jsx('div', { className: 'hp-search', children: jsx(SearchField, { value: query, onChange: setQuery, placeholder: 'Search pages', 'aria-label': 'Search pages', variant: 'box' }) })
         : null,
       jsx('div', { className: 'hp-body', children: body })
     ]

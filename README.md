@@ -41,7 +41,7 @@ This is a portable Agent Plugins v1 package (`plugin.json`, `skills/`, and an op
 
 ## Desktop sidebar
 
-On supported Hermes Desktop builds, the optional desktop half adds a **Pages** sidebar row (book icon), the `/pages` library page, and an **Open Pages** palette command. The library has a responsive card grid, bold titles, two-line summaries, dates and tag chips. It shows four recent pages first, then month groups, newest first. Search matches titles, tags, summaries and slugs. Refresh reloads the index, and React Query refetches stale data on window focus without a polling loop.
+On supported Hermes Desktop builds, the optional desktop half adds a **Pages** sidebar row (book icon), the `/pages` library page, and an **Open Pages** palette command. The library uses a centered header and a full-width search field. The four most recent pages appear in a responsive grid. Older pages are grouped by month in compact rows with dates, summaries and tags. Search matches titles, tags, summaries and slugs. Refresh reloads the index, and React Query refetches stale data on window focus without a polling loop.
 
 1. Install this branch/package in Desktop. Unified-package installs are **opt-in**: turn on **Hermes Pages** in **Capabilities > Plugins**. A manually installed standalone `desktop-plugins/hermes-pages/plugin.js` uses the SDK's enabled-by-default disk-plugin behavior; an explicit previous off choice is always honored.
 2. Open **Pages**, use the command palette's **Open Pages** command, or **Settings > Plugins > Hermes Pages > Open Pages**. Custom sidebar replacements can hide the app's navigation rows; the palette command and settings entry remain available. The SDK's sidebar payload has no child-item API, so recent pages stay in the library rather than being injected into another plugin's sidebar.
@@ -56,11 +56,11 @@ A click opens a full-width reading view inside the Hermes workspace using the SD
 
 The layout follows Hermes theme variables. The standalone file is plain ESM with only SDK and React imports, no JSX or build step. The desktop half is discovered by its conventional `desktop/plugin.js` path, like other Portable Agent Plugins v1 packages; no nonstandard `desktop` manifest field is required.
 
-Desktop verification for this branch: static checks and package validation passed. An SDK-mock Node harness read a real root-layout index (46 entries, all 46 files found) without changing it, and a freshly rendered scratch `public/` workspace. A background-only capture of the actual Windows Hermes Desktop confirmed the plugin enabled, its settings page rendered, and `/pages` displayed the first-run folder chooser. A populated library and inline reader have not yet been verified in-app because the user must grant the folder. The installed Monograph skin hides the core sidebar navigation group, so its Pages row was not visible there; no other plugin was modified to force it into view.
+Desktop verification before the 1.2 restyle: static checks and package validation passed. An SDK-mock Node harness read a real root-layout index (46 entries, all 46 files found) without changing it, and a freshly rendered scratch `public/` workspace. A background-only capture of the actual Windows Hermes Desktop confirmed the plugin enabled, its settings page rendered, and `/pages` displayed the first-run folder chooser. A populated library and inline reader have not yet been verified in-app because the user must grant the folder. The installed Monograph skin hides the core sidebar navigation group, so its Pages row was not visible there; no other plugin was modified to force it into view.
 
-![Actual Hermes Desktop first-run Pages view](docs/desktop-first-run.png)
+![Pages first-run layout preview](docs/desktop-first-run.png)
 
-This is a cropped capture of the real Desktop route before folder access is granted, not a library mockup.
+Layout preview using the plugin with simulated Desktop controls. The theme follows your Hermes settings.
 
 ## Use without Hermes
 
